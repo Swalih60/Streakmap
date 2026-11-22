@@ -119,10 +119,10 @@ flutter_launcher_icons:
   adaptive_icon_monochrome: assets/icon/monochrome.png
 
 flutter_native_splash:
-  color: "#F7F6F3"
+  color: "#0E0F11"
   color_dark: "#0E0F11"
   image: assets/icon/splash.png
   android_12:
-    color: "#F7F6F3"
+    color: "#0E0F11"
     color_dark: "#0E0F11"
     image: assets/icon/splash.png

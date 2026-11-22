@@ -9,6 +9,7 @@ import 'ui/edit_habit_screen.dart';
 import 'ui/habit_detail_screen.dart';
 import 'ui/home_screen.dart';
 import 'ui/onboarding_screen.dart';
+import 'ui/splash.dart';
 import 'ui/stats_screen.dart';
 import 'ui/theme.dart';
 
@@ -63,7 +64,7 @@ class HabitgridApp extends StatelessWidget {
             AppThemeMode.light => ThemeMode.light,
             AppThemeMode.dark => ThemeMode.dark,
           },
-          home: _home(s),
+          home: _shot.isEmpty ? SplashGate(child: _home(s)) : _home(s),
         ),
       ),
     );
