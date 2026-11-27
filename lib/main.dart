@@ -12,6 +12,7 @@ import 'ui/onboarding_screen.dart';
 import 'ui/splash.dart';
 import 'ui/stats_screen.dart';
 import 'ui/theme.dart';
+import 'services/sounds.dart';
 
 /// Store-screenshot helper: `--dart-define=SHOT=detail|stats|edit` opens that
 /// screen directly. Never set for store or personal builds.
@@ -36,6 +37,8 @@ Future<void> main() async {
   final pro = ProService();
   await store.load();
   await Reminders.instance.init();
+  Sounds.instance.enabled = store.soundsOn;
+  Sounds.instance.init(); // preload in the background
   // Don't block first frame on the network; Pro status arrives via listener.
   pro.init();
   runApp(HabitgridApp(store: store, pro: pro));

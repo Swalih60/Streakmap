@@ -24,6 +24,7 @@ class HabitStore extends ChangeNotifier {
   bool onboarded = false;
   AppThemeMode themeMode = AppThemeMode.system;
   bool weekStartsMonday = true;
+  bool soundsOn = true;
 
   /// True once the soft paywall has been shown (after the first check-in).
   bool paywallSeen = false;
@@ -87,6 +88,7 @@ class HabitStore extends ChangeNotifier {
       orElse: () => AppThemeMode.system,
     );
     weekStartsMonday = s['mondayFirst'] as bool? ?? true;
+    soundsOn = s['sounds'] as bool? ?? true;
     // Users who onboarded before this setting existed saw the paywall at the
     // end of onboarding already.
     paywallSeen = s['paywallSeen'] as bool? ?? onboarded;
@@ -102,6 +104,7 @@ class HabitStore extends ChangeNotifier {
       'onboarded': onboarded,
       'theme': themeMode.name,
       'mondayFirst': weekStartsMonday,
+      'sounds': soundsOn,
       'paywallSeen': paywallSeen,
     },
     'habits': _habits.map((h) => h.toJson()).toList(),
@@ -228,6 +231,11 @@ class HabitStore extends ChangeNotifier {
 
   void setThemeMode(AppThemeMode m) {
     themeMode = m;
+    _changed();
+  }
+
+  void setSoundsOn(bool v) {
+    soundsOn = v;
     _changed();
   }
 

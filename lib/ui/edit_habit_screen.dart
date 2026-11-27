@@ -9,6 +9,7 @@ import '../services/reminders.dart';
 import '../util/dates.dart';
 import 'paywall_screen.dart';
 import 'theme.dart';
+import '../services/sounds.dart';
 
 const habitEmojis = [
   '✅', '💧', '🏃', '🧘', '📚', '✍️', '🥗', '😴', '💪', '🚶', '🧠', '🎯', //
@@ -101,6 +102,7 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
         weeklyTarget: _perWeek,
         reminderMinutes: _reminder,
       );
+      Sounds.instance.play(Sfx.add);
     }
     await Reminders.instance.scheduleFor(h);
     if (mounted) Navigator.of(context).pop();

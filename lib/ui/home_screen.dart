@@ -15,6 +15,7 @@ import 'stats_screen.dart';
 import 'streak_rules.dart';
 import 'widgets/habit_card.dart';
 import 'widgets/milestone_celebration.dart';
+import '../services/sounds.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -74,7 +75,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final wasDone = h.isDoneOn(day);
     final before = h.currentStreak(null, rules);
     store.tap(h, day);
-    if (wasDone || !h.isDoneOn(day)) return;
+    final nowDone = h.isDoneOn(day);
+    Sounds.instance.play(
+      nowDone && !wasDone
+          ? Sfx.complete
+          : (wasDone && !nowDone ? Sfx.uncheck : Sfx.tap),
+    );
+    if (wasDone || !nowDone) return;
 
     final after = h.currentStreak(null, rules);
     final key = '${h.id}:$after:${dayKey(dateOnly(DateTime.now()))}';
@@ -84,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Let the check button's burst play first.
       await Future<void>.delayed(const Duration(milliseconds: 420));
       if (!mounted) return;
+      Sounds.instance.play(Sfx.allDone);
       await showMilestoneCelebration(context, habit: h, streak: after);
     }
 

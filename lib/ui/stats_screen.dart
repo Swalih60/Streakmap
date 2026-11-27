@@ -71,32 +71,42 @@ class StatsScreen extends StatelessWidget {
       children: [
         _Section(
           title: 'Last 30 days',
-          child: _Bars(values: last30, height: 110, color: scheme.primary),
+          child: last30.every((v) => v == 0)
+              ? const _EmptyHint()
+              : _Bars(values: last30, height: 110, color: scheme.primary),
         ),
         const SizedBox(height: 12),
         _Section(
           title: 'Your strongest days',
           child: Column(
             children: [
-              _Bars(values: weekdayRate, height: 90, color: scheme.primary),
-              const SizedBox(height: 6),
-              Row(
-                children: weekdayShort
-                    .map(
-                      (d) => Expanded(
-                        child: Center(
-                          child: Text(
-                            d,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: scheme.onSurface.withValues(alpha: 0.55),
+              weekdayRate.every((v) => v == 0)
+                  ? const _EmptyHint()
+                  : _Bars(
+                      values: weekdayRate,
+                      height: 90,
+                      color: scheme.primary,
+                    ),
+              if (!weekdayRate.every((v) => v == 0)) ...[
+                const SizedBox(height: 6),
+                Row(
+                  children: weekdayShort
+                      .map(
+                        (d) => Expanded(
+                          child: Center(
+                            child: Text(
+                              d,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: scheme.onSurface.withValues(alpha: 0.55),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    )
-                    .toList(),
-              ),
+                      )
+                      .toList(),
+                ),
+              ],
             ],
           ),
         ),
@@ -303,6 +313,32 @@ class _Bars extends StatelessWidget {
               ),
             )
             .toList(),
+      ),
+    );
+  }
+}
+
+/// Shown instead of an empty chart before there is any history.
+class _EmptyHint extends StatelessWidget {
+  const _EmptyHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.55);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 18),
+      child: Row(
+        children: [
+          const Text('🌱', style: TextStyle(fontSize: 26)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Check in for a few days and your trends will grow here.',
+              style: TextStyle(color: muted, height: 1.35),
+            ),
+          ),
+        ],
       ),
     );
   }

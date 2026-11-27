@@ -12,6 +12,7 @@ import 'paywall_screen.dart';
 import 'streak_rules.dart';
 import 'theme.dart';
 import 'widgets/heatmap.dart';
+import '../services/sounds.dart';
 
 class HabitDetailScreen extends StatefulWidget {
   const HabitDetailScreen({super.key, required this.habitId});
@@ -189,6 +190,7 @@ class _HabitDetailScreenState extends State<HabitDetailScreen> {
         if (ok == true) {
           await Reminders.instance.cancelFor(h);
           store.deleteHabit(h);
+          Sounds.instance.play(Sfx.delete);
           nav.pop();
         }
     }

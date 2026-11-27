@@ -15,6 +15,7 @@ import '../services/reminders.dart';
 import 'paywall_screen.dart';
 import 'streak_rules.dart';
 import 'theme.dart';
+import '../services/sounds.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -164,7 +165,7 @@ class SettingsScreen extends StatelessWidget {
                 }
               },
             ),
-            if (pro.isPro)
+            if (pro.isPro && !ProService.ownerBuild)
               ListTile(
                 leading: const Icon(Icons.credit_card_rounded),
                 title: const Text('Manage subscription'),
@@ -206,6 +207,16 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.volume_up_rounded),
+              title: const Text('Sound effects'),
+              value: store.soundsOn,
+              onChanged: (v) {
+                store.setSoundsOn(v);
+                Sounds.instance.enabled = v;
+                if (v) Sounds.instance.play(Sfx.complete);
+              },
             ),
             SwitchListTile(
               secondary: const Icon(Icons.calendar_view_week_rounded),
